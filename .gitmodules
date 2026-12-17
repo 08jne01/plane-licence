@@ -1,0 +1,18 @@
+[submodule "ext/squiggle"]
+	path = ext/squiggle
+	url = https://github.com/08jne01/squiggle.git
+[submodule "ext/raylib"]
+	path = ext/raylib
+	url = https://github.com/raysan5/raylib.git
+[submodule "ext/rlImGui"]
+	path = ext/rlImGui
+	url = https://github.com/raylib-extras/rlImGui.git
+[submodule "ext/implot"]
+	path = ext/implot
+	url = https://github.com/epezent/implot.git
+[submodule "ext/imgui"]
+	path = ext/imgui
+	url = https://github.com/ocornut/imgui.git
+[submodule "ext/Monocypher"]
+	path = ext/Monocypher
+	url = https://github.com/LoupVaillant/Monocypher.git
