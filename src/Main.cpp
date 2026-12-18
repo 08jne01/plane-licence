@@ -36,7 +36,7 @@ int main(int argc, char** argv)
         std::vector<std::string> versions = GetEntries("versions.txt");
         std::vector<std::string> public_keys = GetEntries("public_keys.txt");
 
-        const bool verified = Verify(request.body, public_keys, versions);
+        const bool verified = VerifyServer(request.body, public_keys, versions);
         if ( verified )
             std::println(std::cout, "VERIFIED: {}", request.body);
         else

@@ -27,6 +27,8 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(cpp-httplib)
 
+set(HWINFO_STATIC ON CACHE INTERNAL "" FORCE)
+
 include(FetchContent)
 FetchContent_Declare(
     hwinfo
@@ -57,6 +59,9 @@ FetchContent_MakeAvailable(json)
 
 #https://github.com/lfreist/hwinfo.git
 
+add_library( obfusheader INTERFACE )
+target_include_directories(obfusheader INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/ext/obfusheader/include" "${CMAKE_CURRENT_SOURCE_DIR}/ext/obfuscate")
+
 # Executable
 file(GLOB_RECURSE source_list "${CMAKE_CURRENT_SOURCE_DIR}/src/*.c" "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp" )
 file(GLOB_RECURSE headers_list "${CMAKE_CURRENT_SOURCE_DIR}/src/*.h" "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp" )
@@ -65,19 +70,20 @@ file(GLOB_RECURSE source_shared_list "${CMAKE_CURRENT_SOURCE_DIR}/src-shared/*.c
 add_library( common STATIC ${source_shared_list} )
 target_include_directories( common INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/src-shared" )
 
-target_link_libraries(common PRIVATE monocypher lfreist-hwinfo::hwinfo nlohmann_json::nlohmann_json httplib )
+
+target_link_libraries(common PRIVATE monocypher lfreist-hwinfo::hwinfo nlohmann_json::nlohmann_json httplib obfusheader )
 
 if (MSVC)
     target_link_libraries(common PRIVATE bcrypt)
 endif()
 
 add_executable( plane-licence ${source_list} )
-target_link_libraries( plane-licence PRIVATE httplib common )
+target_link_libraries( plane-licence PRIVATE httplib common obfusheader )
 
 
 file(GLOB_RECURSE licence_source_list "${CMAKE_CURRENT_SOURCE_DIR}/src-licence/*.c" "${CMAKE_CURRENT_SOURCE_DIR}/src-licence/*.cpp" )
 add_executable( licence-gen ${licence_source_list} )
-target_link_libraries(licence-gen PRIVATE httplib common )
+target_link_libraries(licence-gen PRIVATE httplib common obfusheader )
 
 set_property(TARGET plane-licence PROPERTY CXX_STANDARD 23)
 set_property(TARGET plane-licence PROPERTY C_STANDARD 17)
