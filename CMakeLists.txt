@@ -64,7 +64,12 @@ file(GLOB_RECURSE headers_list "${CMAKE_CURRENT_SOURCE_DIR}/src/*.h" "${CMAKE_CU
 file(GLOB_RECURSE source_shared_list "${CMAKE_CURRENT_SOURCE_DIR}/src-shared/*.c" "${CMAKE_CURRENT_SOURCE_DIR}/src-shared/*.cpp" )
 add_library( common STATIC ${source_shared_list} )
 target_include_directories( common INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/src-shared" )
-target_link_libraries(common PRIVATE monocypher bcrypt lfreist-hwinfo::hwinfo nlohmann_json::nlohmann_json httplib )
+
+target_link_libraries(common PRIVATE monocypher lfreist-hwinfo::hwinfo nlohmann_json::nlohmann_json httplib )
+
+if (MSVC)
+    target_link_libraries(common PRIVATE bcrypt)
+endif()
 
 add_executable( plane-licence ${source_list} )
 target_link_libraries( plane-licence PRIVATE httplib common )
