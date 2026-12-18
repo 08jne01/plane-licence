@@ -1,8 +1,8 @@
 #include <httplib.h>
 #include <iostream>
 
+#define __STDC_WANT_LIB_EXT1__ 1
 #include <cstdio>
-#include <cstdlib>
 
 #include <Common.h>
 
