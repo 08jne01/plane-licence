@@ -1,4 +1,5 @@
 #include <cstdio>
+#include <cstdlib>
 #include <Common.h>
 
 void PrintError(int error)
