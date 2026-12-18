@@ -1,39 +1,24 @@
 #include <httplib.h>
 #include <iostream>
-
-#define __STDC_WANT_LIB_EXT1__ 1
-#include <stdio.h>
-
+#include <fstream>
 #include <Common.h>
 
 std::vector<std::string> GetEntries(const char* file_path)
 {
-    FILE* file = nullptr;
+    std::ifstream file(file_path);
 
-    int result = fopen_s(&file, file_path, "r");
-
-    if ( result != 0 )
+    if ( ! file.is_open() )
     {
-        const char* error = strerror(result);
-        printf("ERROR: %s\n", error);
+        
+        printf("ERROR: opening %s\n", file_path);
         return {};
     }
 
-    char buffer[512];
-
     std::vector<std::string> entries;
-    while ( fgets(buffer, sizeof(buffer), file) != nullptr )
+    std::string string;
+    while ( std::getline(file, string) )
     {
-        const size_t newline_index = strcspn(buffer, "\r\n");
-        buffer[newline_index] = '\0';
-        entries.emplace_back(buffer);
-    }
-
-    int error = fclose(file);
-    if ( error != 0 )
-    {
-        const char* error = strerror(result);
-        printf("ERROR: %s\n", error);
+        entries.emplace_back(string);
     }
 
     return entries;

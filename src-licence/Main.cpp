@@ -1,40 +1,20 @@
-#define __STDC_WANT_LIB_EXT1__ 1
-#include <stdio.h>
+#include <fstream>
+#include <iostream>
 #include <Common.h>
-
-void PrintError(int error)
-{
-    char buffer[256];
-    int str_error = strerror_s(buffer, sizeof(buffer), error);
-
-    if ( str_error == 0 )
-    {
-        printf("ERROR: %s\n", buffer);
-    }
-    else
-    {
-        printf("ERROR: %d\n", error);
-    }
-}
 
 int main(int argc, char** argv)
 {
-    FILE* file = nullptr;
-    int error = fopen_s(&file, "key.txt", "w+");
-    if ( error == 0 )
+    const char* key_path = "key.txt";
+    std::ofstream file(key_path);
+
+    if ( file.is_open() )
     {
         std::string key = GenerateKey();
-        size_t n_objects = fwrite(key.data(), key.size(), 1, file);
+        file.write(key.data(), std::streamsize(key.size()));
     }
     else
     {
-        PrintError(error);
-    }
-
-    error = fclose(file);
-    if ( error != 0 )
-    {
-        PrintError(error);
+        std::println(std::cout, "ERROR: failed to open {}", key_path);
     }
 
     return 0;
