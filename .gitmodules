@@ -18,7 +18,7 @@
 	url = https://github.com/LoupVaillant/Monocypher.git
 [submodule "ext/obfusheader"]
 	path = ext/obfusheader
-	url = https://github.com/ac3ss0r/obfusheader.h.git
+	url = https://github.com/08jne01/obfusheader.h.git
 [submodule "ext/Obfuscate"]
 	path = ext/Obfuscate
 	url = https://github.com/adamyaxley/Obfuscate.git
