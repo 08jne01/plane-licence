@@ -142,9 +142,9 @@ bool Verify(
     std::string signature = data["signature"];
 
     nlohmann::json content = data["content"];
-    std::string_view salt = content["salt"];
-    std::string_view public_key = content["public_key"];
-    std::string_view version = content["version"];
+    std::string salt = content["salt"];
+    std::string public_key = content["public_key"];
+    std::string version = content["version"];
 
 
     if ( std::find(public_keys.begin(), public_keys.end(), public_key) == public_keys.end() )
