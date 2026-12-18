@@ -1,6 +1,5 @@
 #include "Check.h"
 #include <iostream>
-#define CONST_ENCRYPT_MODE OBF_MODE_THREADLOCAL
 #include "obfuscate.h"
 #include "obfusheader.h"
 
