@@ -10,7 +10,7 @@ std::vector<std::string> GetEntries(const char* file_path)
 {
     FILE* file = nullptr;
 
-    errno_t result = fopen_s(&file, file_path, "r");
+    int result = fopen_s(&file, file_path, "r");
 
     if ( result != 0 )
     {
@@ -29,7 +29,7 @@ std::vector<std::string> GetEntries(const char* file_path)
         entries.emplace_back(buffer);
     }
 
-    errno_t error = fclose(file);
+    int error = fclose(file);
     if ( error != 0 )
     {
         const char* error = strerror(result);

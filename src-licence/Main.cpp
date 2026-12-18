@@ -5,7 +5,7 @@
 void PrintError(int error)
 {
     char buffer[256];
-    errno_t str_error = strerror_s(buffer, sizeof(buffer), error);
+    int str_error = strerror_s(buffer, sizeof(buffer), error);
 
     if ( str_error == 0 )
     {
@@ -20,7 +20,7 @@ void PrintError(int error)
 int main(int argc, char** argv)
 {
     FILE* file = nullptr;
-    errno_t error = fopen_s(&file, "key.txt", "w+");
+    int error = fopen_s(&file, "key.txt", "w+");
     if ( error == 0 )
     {
         std::string key = GenerateKey();
