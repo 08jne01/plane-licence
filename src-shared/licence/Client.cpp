@@ -75,7 +75,7 @@ static std::string VersionJSON(std::string_view version)
 bool VerifyClient(const char* version)
 {
     std::string version_message = CALL(&VersionJSON, version);
-    httplib::Client client( (const char*)AY_OBFUSCATE("vps620008.ovh.net") );
+    httplib::Client client( (const char*)AY_OBFUSCATE("vps620008.ovh.net:8080") );
     auto response = client.Post("/licence", version_message, "app/json");
 
     if ( !!response )
