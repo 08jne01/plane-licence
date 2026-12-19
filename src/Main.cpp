@@ -55,6 +55,8 @@ int main(int argc, char** argv)
 
         response.body = "fisch";
         response.status = verified ? httplib::StatusCode::OK_200 : httplib::StatusCode::BadRequest_400;
+
+        std::cout.flush();
     });
     
     server.listen("0.0.0.0", 8080);
