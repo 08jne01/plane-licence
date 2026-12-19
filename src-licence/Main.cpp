@@ -22,7 +22,7 @@ int main(int argc, char** argv)
 static void Test(const char* version)
 {
     std::println(std::cout, "{}", CALL(&GenerateKey));
-    const bool verified = CALL(&VerifyClient, OBF("http://vps620008.ovh.net:8080"), version);
+    const bool verified = CALL(&VerifyClient, version);
     if ( verified )
         std::println(std::cout, "{}", OBF("VERIFIED"));
     else

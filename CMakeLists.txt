@@ -38,15 +38,18 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(hwinfo)
 
-include(FetchContent)
+if ( NOT TARGET nlohmann_json::nlohmann_json )
 
-FetchContent_Declare(
-    json
-    GIT_REPOSITORY "https://github.com/nlohmann/json.git"
-    GIT_TAG v3.12.0
-    SYSTEM
-)
-FetchContent_MakeAvailable(json)
+    FetchContent_Declare(
+        json
+        GIT_REPOSITORY "https://github.com/nlohmann/json.git"
+        GIT_TAG v3.12.0
+        SYSTEM
+    )
+    FetchContent_MakeAvailable(json)
+endif()
+
+
 
 # include(FetchContent)
 # FetchContent_Declare(
@@ -71,7 +74,15 @@ add_library( licence STATIC ${source_shared_list} )
 target_include_directories( licence INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/src-shared" )
 
 
-target_link_libraries(licence PRIVATE monocypher lfreist-hwinfo::hwinfo nlohmann_json::nlohmann_json httplib obfusheader )
+target_link_libraries(licence 
+    PRIVATE 
+    monocypher 
+    lfreist-hwinfo::hwinfo 
+    nlohmann_json::nlohmann_json 
+    httplib 
+    PUBLIC
+    obfusheader 
+)
 
 if (MSVC)
     target_link_libraries(licence PRIVATE bcrypt)

@@ -1,3 +1,3 @@
 #pragma once
 
-bool VerifyClient(const char* address, const char* version);
+bool VerifyClient(const char* version);

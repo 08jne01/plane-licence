@@ -7,6 +7,7 @@
 #include <nlohmann/json.hpp>
 #include <httplib.h>
 
+#include <obfuscate.h>
 #include <obfusheader.h>
 
 static std::string SerialNumber();
@@ -71,10 +72,10 @@ static std::string VersionJSON(std::string_view version)
 #endif
 }
 
-bool VerifyClient(const char* address, const char* version)
+bool VerifyClient(const char* version)
 {
     std::string version_message = CALL(&VersionJSON, version);
-    httplib::Client client( address );
+    httplib::Client client( (const char*)AY_OBFUSCATE("vps620008.ovh.net") );
     auto response = client.Post("/licence", version_message, "app/json");
 
     if ( !!response )
