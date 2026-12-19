@@ -2,6 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <licence/Common.h>
+#include <ctime>
 
 std::vector<std::string> GetEntries(const char* file_path)
 {
@@ -33,14 +34,22 @@ int main(int argc, char** argv)
     });
 
     server.Post("/licence", [](const httplib::Request& request, httplib::Response& response){
+        std::time_t now = std::time(nullptr);
+
+        char buffer[256];
+        if ( std::strftime(buffer, sizeof(buffer), "%F %T", std::localtime(&now)) == 0 )
+            buffer[0] = '\0';
+        
+        std::println(std::cout, "REQUEST ({}): {}", buffer, request.body);
         std::vector<std::string> versions = GetEntries("versions.txt");
         std::vector<std::string> public_keys = GetEntries("public_keys.txt");
 
+
         const bool verified = VerifyServer(request.body, public_keys, versions);
         if ( verified )
-            std::println(std::cout, "VERIFIED: {}", request.body);
+            std::println(std::cout, "======= VERIFIED =======", request.body);
         else
-            std::println(std::cout, "REJECTED: {}", request.body);
+            std::println(std::cout, "======= REJECTED =======", request.body);
 
         response.body = "fisch";
         response.status = verified ? httplib::StatusCode::OK_200 : httplib::StatusCode::BadRequest_400;
