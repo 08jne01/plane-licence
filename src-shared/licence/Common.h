@@ -5,6 +5,7 @@
 #include <span>
 #include <vector>
 
+
 struct HardwareKey
 {
     uint8_t secret_key[64];
@@ -17,8 +18,6 @@ bool VerifyServer(
     std::span<const std::string> public_keys,
     std::span<const std::string> versions
 );
-
-bool VerifyClient(const char* address, const char* version);
 
 std::string GenerateKey();
 

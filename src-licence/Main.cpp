@@ -1,5 +1,6 @@
 #include <fstream>
 #include <iostream>
+#include "Licence.h"
 #include <Common.h>
 #include <obfusheader.h>
 

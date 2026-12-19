@@ -1,3 +1,4 @@
+#include "Licence.h"
 #include "Common.h"
 #include "Check.h"
 #include <optional>
