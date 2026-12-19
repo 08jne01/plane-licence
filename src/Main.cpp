@@ -27,6 +27,8 @@ std::vector<std::string> GetEntries(const char* file_path)
 
 int main(int argc, char** argv)
 {
+    std::println(std::cout, "Starting Server...");
+
     httplib::Server server;
 
     server.Get("/licence", [](const httplib::Request& request, httplib::Response& response){
