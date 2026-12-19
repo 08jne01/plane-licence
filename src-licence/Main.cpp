@@ -9,7 +9,6 @@ static void Test(const char* version);
 
 int main(int argc, char** argv)
 {
-    Test("v0.50.0");
     if ( argc >= 2 )
     {
         CALL(&Test, argv[1]);
