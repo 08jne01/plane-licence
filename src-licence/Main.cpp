@@ -1,7 +1,7 @@
 #include <fstream>
 #include <iostream>
-#include "Licence.h"
-#include <Common.h>
+#include <licence/Licence.h>
+#include <licence/Common.h>
 #include <obfusheader.h>
 
 static void WriteKey();
